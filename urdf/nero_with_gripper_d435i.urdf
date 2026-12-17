@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot name="nero_with_gripper_d435i">
+    <link name="world"/>
+    <joint name="world_to_base_link" type="fixed">
+        <parent link="world"/>
+        <child link="base_link"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+    <link name="base_link">
+        <inertial>
+            <origin xyz="-0.00963614954335565 0.00016786624100977 0.044860101664403" rpy="0 0 0"/>
+            <mass value="0.77"/>
+            <inertia ixx="0.0006669" ixy="0.0" ixz="0.0" iyy="0.00054501" iyz="0.0" izz="0.00051509"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://nero_urdf/meshes/visual/base_link.obj"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://nero_urdf/meshes/collision/base_link.stl"/>
+            </geometry>
+        </collision>
+    </link>
+    <link name="link1">
+        <inertial>
+            <origin xyz="-0.00077 -0.00006 -0.00686" rpy="0 0 0"/>
+            <mass value="0.77"/>
+            <inertia ixx="0.0006669" ixy="0.0" ixz="0.0" iyy="0.00054501" iyz="0.0" izz="0.00051509"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://nero_urdf/meshes/visual/link1.obj"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://nero_urdf/meshes/collision/link1.stl"/>
+            </geometry>
+        </collision>
+    </link>
+    <joint name="joint1" type="revolute">
+        <origin xyz="0 0 0.138" rpy="0 0 0"/>
+        <parent link="base_link"/>
+        <child link="link1"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-2.7" upper="2.7" effort="0" velocity="0"/>
+    </joint>
+    <link name="link2">
+        <inertial>
+            <origin xyz="-0.00011 -0.06072 0.00148" rpy="0 0 0"/>
+            <mass value="0.49"/>
+            <inertia ixx="0.00053808" ixy="0.0" ixz="0.0" iyy="0.00029435" iyz="0.0" izz="0.00040266"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://nero_urdf/meshes/visual/link2.obj"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://nero_urdf/meshes/collision/link2.stl"/>
+            </geometry>
+        </collision>
+    </link>
+    <joint name="joint2" type="revolute">
+        <origin xyz="0 0 0" rpy="1.5708 3.1415 0"/>
+        <parent link="link1"/>
+        <child link="link2"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-1.74" upper="1.74" effort="0" velocity="0"/>
+    </joint>
+    <link name="link3">
+        <inertial>
+            <origin xyz="0.00014 0.00211 -0.04853" rpy="0 0 0"/>
+            <mass value="0.67"/>
+            <inertia ixx="0.00342528" ixy="0.0" ixz="0.0" iyy="0.0033924" iyz="0.0" izz="0.00026169"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://nero_urdf/meshes/visual/link3.obj"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://nero_urdf/meshes/collision/link3.stl"/>
+            </geometry>
+        </collision>
+    </link>
+    <joint name="joint3" type="revolute">
+        <origin xyz="0 -0.31 0" rpy="-1.5708 0 3.1416"/>
+        <parent link="link2"/>
+        <child link="link3"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-2.75" upper="2.75" effort="0" velocity="0"/>
+    </joint>
+    <link name="link4">
+        <inertial>
+            <origin xyz="-0.00013 -0.05482 0.00132" rpy="0 0 0"/>
+            <mass value="0.41"/>
+            <inertia ixx="0.00031331" ixy="0.0" ixz="0.0" iyy="0.00013204" iyz="0.0" izz="0.0002393"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://nero_urdf/meshes/visual/link4.obj"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://nero_urdf/meshes/collision/link4.stl"/>
+            </geometry>
+        </collision>
+    </link>
+    <joint name="joint4" type="revolute">
+        <origin xyz="0 0 0" rpy="-1.5708 0 3.1416"/>
+        <parent link="link3"/>
+        <child link="link4"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-1.01" upper="2.14" effort="0" velocity="0"/>
+    </joint>
+    <link name="link5">
+        <inertial>
+            <origin xyz="0.00303 0.00617 -0.11778" rpy="0 0 0"/>
+            <mass value="0.56"/>
+            <inertia ixx="0.0008249" ixy="0.0" ixz="0.0" iyy="0.00078548" iyz="0.0" izz="0.00021015"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://nero_urdf/meshes/visual/link5.obj"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://nero_urdf/meshes/collision/link5.stl"/>
+            </geometry>
+        </collision>
+    </link>
+    <joint name="joint5" type="revolute">
+        <origin xyz="0 -0.27001 0" rpy="1.5708 -1.5708 0"/>
+        <parent link="link4"/>
+        <child link="link5"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-2.75" upper="2.75" effort="0" velocity="0"/>
+    </joint>
+    <link name="link6">
+        <inertial>
+            <origin xyz="0.00014 -0.0027 -0.00025" rpy="0 0 0"/>
+            <mass value="0.31"/>
+            <inertia ixx="0.00008181" ixy="0.0" ixz="0.0" iyy="0.00007176" iyz="0.0" izz="0.00007906"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://nero_urdf/meshes/visual/link6.obj"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://nero_urdf/meshes/collision/link6.stl"/>
+            </geometry>
+        </collision>
+    </link>
+    <joint name="joint6" type="revolute">
+        <origin xyz="0 0 0" rpy="1.5708 -1.5708 0"/>
+        <parent link="link5"/>
+        <child link="link6"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-0.73" upper="0.95" effort="0" velocity="0"/>
+    </joint>
+    <link name="link7">
+        <inertial>
+            <origin xyz="-0.00014000 -0.00010000 -0.00275000" rpy="0 0 0"/>
+            <mass value="0.000001"/>
+            <inertia ixx="1.1000000000000001e-07" ixy="0" ixz="0" iyy="1.1000000000000001e-07" iyz="0" izz="1.9999999999999999e-07"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://nero_urdf/meshes/visual/link7.obj"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://nero_urdf/meshes/collision/link7.stl"/>
+            </geometry>
+        </collision>
+    </link>
+    <joint name="joint7" type="revolute">
+        <origin xyz="0 -0.0235 0" rpy="1.5708 0 0"/>
+        <parent link="link6"/>
+        <child link="link7"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="-1.57" upper="1.57" effort="0" velocity="0"/>
+    </joint>
+
+    <!-- ===== 末端：官方 agx_gripper（法兰 + 两指夹爪），数据来自 agilexrobotics/agx_arm_urdf ===== -->
+    <!-- display 变体：两指去掉了 mimic 标签，robot_state_publisher 才会发布手指 TF；
+         gripper 仍是总关节，两指可在 Joint State Publisher 里分别滑动。 -->
+    <link name="flange_link">
+        <inertial>
+            <origin xyz="0.000253201 -0.000322696 -0.010082901" rpy="0 0 0"/>
+            <mass value="0.04771096"/>
+            <inertia ixx="36.14107e-06" ixy="0" ixz="0" iyy="17.824164e-06" iyz="0" izz="26.95944e-06"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://nero_urdf/meshes/visual/flange.obj"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://nero_urdf/meshes/collision/flange.stl"/>
+            </geometry>
+        </collision>
+    </link>
+    <joint name="flange_joint" type="fixed">
+        <origin xyz="0.031 0 -0.0235" rpy="-1.5708 0 -1.5708"/>
+        <parent link="link7"/>
+        <child link="flange_link"/>
+    </joint>
+    <link name="gripper_base">
+        <inertial>
+            <origin xyz="-0.000183807162235591 8.05033155577911E-05 0.0321436689908876" rpy="0 0 0"/>
+            <mass value="0.45"/>
+            <inertia ixx="0.000466587336445" ixy="0" ixz="0" iyy="0.000208793681739" iyz="0" izz="0.000443633623295"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0.000003" rpy="0 0 3.141592653589793"/>
+            <geometry>
+                <mesh filename="package://nero_urdf/meshes/visual/gripper_base.obj"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0.000003" rpy="0 0 3.141592653589793"/>
+            <geometry>
+                <mesh filename="package://nero_urdf/meshes/collision/gripper_base.stl"/>
+            </geometry>
+        </collision>
+    </link>
+    <joint name="gripper_base_joint" type="fixed">
+        <origin xyz="0 0 0.006" rpy="0 0 0"/>
+        <parent link="flange_link"/>
+        <child link="gripper_base"/>
+    </joint>
+    <link name="gripper_link">
+        <!-- dummy mass so the hollow gripper_link is simulatable (MuJoCo requires moving bodies to have inertia) -->
+        <inertial>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <mass value="1e-06"/>
+            <inertia ixx="1e-09" ixy="0" ixz="0" iyy="1e-09" iyz="0" izz="1e-09"/>
+        </inertial>
+    </link>
+    <joint name="gripper" type="prismatic">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <parent link="gripper_base"/>
+        <child link="gripper_link"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="0" upper="0.1" effort="10" velocity="3"/>
+    </joint>
+    <link name="gripper_link1">
+        <inertial>
+            <origin xyz="0.00065123185041968 -0.0491929869131989 0.00972258769184025" rpy="0 0 0"/>
+            <mass value="0.025"/>
+            <inertia ixx="1.0831334372e-05" ixy="3.32108655243e-07" ixz="-5.17776964242e-08" iyy="5.43941050918e-06" iyz="1.75746071559e-06" izz="1.41828415054e-05"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://nero_urdf/meshes/visual/gripper_link1.obj"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://nero_urdf/meshes/collision/gripper_link1.stl"/>
+            </geometry>
+        </collision>
+    </link>
+    <joint name="gripper_joint1" type="prismatic">
+        <origin xyz="0 0 0.138" rpy="1.5707963 0 3.1415926"/>
+        <parent link="gripper_base"/>
+        <child link="gripper_link1"/>
+        <axis xyz="0 0 1"/>
+        <limit lower="0" upper="0.05" effort="10" velocity="3"/>
+    </joint>
+    <link name="gripper_link2">
+        <inertial>
+            <origin xyz="0.00065123185041968 -0.0491929869131989 0.00972258769184025" rpy="0 0 0"/>
+            <mass value="0.025"/>
+            <inertia ixx="1.0831334372e-05" ixy="3.32108655243e-07" ixz="-5.17776964242e-08" iyy="5.43941050918e-06" iyz="1.75746071559e-06" izz="1.41828415054e-05"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://nero_urdf/meshes/visual/gripper_link2.obj"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://nero_urdf/meshes/collision/gripper_link2.stl"/>
+            </geometry>
+        </collision>
+    </link>
+    <joint name="gripper_joint2" type="prismatic">
+        <origin xyz="0 0 0.138" rpy="1.5707963 0 0"/>
+        <parent link="gripper_base"/>
+        <child link="gripper_link2"/>
+        <axis xyz="0 0 -1"/>
+        <limit lower="-0.05" upper="0" effort="10" velocity="3"/>
+    </joint>
+
+    <!-- ===================== Camera mount & RealSense D435i ===================== -->
+    <!-- 3D-printed wrist bracket (STL, authored in gripper_base frame, metres) -->
+    <material name="bracket_black"><color rgba="0.10 0.10 0.12 1"/></material>
+    <!-- Official RealSense D435i colours (from MuJoCo Menagerie realsense_d435i) -->
+    <material name="d435i_black_acrylic"><color rgba="0.070360 0.070360 0.070360 1"/></material>
+    <material name="d435i_cameras_gray"><color rgba="0.296138 0.296138 0.296138 1"/></material>
+    <material name="d435i_ir_emitter_lens"><color rgba="0.287440 0.665387 0.327778 1"/></material>
+    <material name="d435i_ir_lens"><color rgba="0.035601 0.035601 0.035601 1"/></material>
+    <material name="d435i_ir_rim"><color rgba="0.799102 0.806952 0.799103 1"/></material>
+    <material name="d435i_metal_casing"><color rgba="1 1 1 1"/></material>
+    <material name="d435i_rgb_pupil"><color rgba="0.087140 0.002866 0.009346 1"/></material>
+
+    <!-- Wrist-mounted bracket, rigidly attached to the gripper base -->
+    <link name="camera_bracket">
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://nero_urdf/meshes/camera_bracket.stl"/>
+            </geometry>
+            <material name="bracket_black"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry>
+                <mesh filename="package://nero_urdf/meshes/camera_bracket.stl"/>
+            </geometry>
+        </collision>
+    </link>
+    <joint name="camera_bracket_joint" type="fixed">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <parent link="gripper_base"/>
+        <child link="camera_bracket"/>
+    </joint>
+
+    <!-- Intel RealSense D435i, eye-in-hand, optical frame pointing along gripper +x -->
+    <link name="d435i">
+        <inertial>
+            <!-- approximate: datasheet weight 72 g, housing 90 x 25 x 25 mm -->
+            <origin xyz="0.030 0 0" rpy="0 0 0"/>
+            <mass value="0.072"/>
+            <inertia ixx="7.5e-06" ixy="0" ixz="0" iyy="5.235e-05" iyz="0" izz="5.235e-05"/>
+        </inertial>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry><mesh filename="package://nero_urdf/realsense_d435i/assets/d435i_0.obj"/></geometry>
+            <material name="d435i_ir_lens"/>
+        </visual>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry><mesh filename="package://nero_urdf/realsense_d435i/assets/d435i_1.obj"/></geometry>
+            <material name="d435i_ir_emitter_lens"/>
+        </visual>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry><mesh filename="package://nero_urdf/realsense_d435i/assets/d435i_2.obj"/></geometry>
+            <material name="d435i_ir_rim"/>
+        </visual>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry><mesh filename="package://nero_urdf/realsense_d435i/assets/d435i_3.obj"/></geometry>
+            <material name="d435i_ir_lens"/>
+        </visual>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry><mesh filename="package://nero_urdf/realsense_d435i/assets/d435i_4.obj"/></geometry>
+            <material name="d435i_cameras_gray"/>
+        </visual>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry><mesh filename="package://nero_urdf/realsense_d435i/assets/d435i_5.obj"/></geometry>
+            <material name="d435i_black_acrylic"/>
+        </visual>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry><mesh filename="package://nero_urdf/realsense_d435i/assets/d435i_6.obj"/></geometry>
+            <material name="d435i_black_acrylic"/>
+        </visual>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry><mesh filename="package://nero_urdf/realsense_d435i/assets/d435i_7.obj"/></geometry>
+            <material name="d435i_rgb_pupil"/>
+        </visual>
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry><mesh filename="package://nero_urdf/realsense_d435i/assets/d435i_8.obj"/></geometry>
+            <material name="d435i_metal_casing"/>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
+            <geometry><mesh filename="package://nero_urdf/realsense_d435i/assets/d435i_8.obj"/></geometry>
+        </collision>
+    </link>
+    <joint name="d435i_joint" type="fixed">
+        <!-- identical to the MuJoCo model:
+             body pos="0.0766 0.03 0.0439" quat="0.6963643 -0.1227877 -0.1227877 0.6963643"
+             followed by child offset "-0.03005 0 -0.00015" -->
+        <origin xyz="0.07665130 -0.00005 0.04375905" rpy="-0.34906585 0 1.57079633"/>
+        <parent link="gripper_base"/>
+        <child link="d435i"/>
+    </joint>
+</robot>

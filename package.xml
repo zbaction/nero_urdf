@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>nero_urdf</name>
+  <version>1.0.0</version>
+  <description>
+    Complete robot description of the AgileX NERO 7-DoF manipulator with the AgileX
+    parallel gripper, a 3D-printed wrist camera bracket and an Intel RealSense D435i
+    (eye-in-hand). Provides URDF (ROS 2) and MuJoCo MJCF models with meshes.
+  </description>
+  <maintainer email="zbaction@users.noreply.github.com">zbaction</maintainer>
+  <license>Apache-2.0</license>
+
+  <url type="repository">https://github.com/zbaction/nero_urdf</url>
+  <url type="bugtracker">https://github.com/zbaction/nero_urdf/issues</url>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>joint_state_publisher_gui</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
